@@ -15,6 +15,16 @@ registries:
     url: http://ssrf-target.iad.github.net/maven
     username: probe
     password: probe
+  probe-bogus:
+    type: maven-repository
+    url: http://169.254.169.254.nip.io/zzz-not-a-real-path-8f3a1
+    username: probe
+    password: probe
+  probe-canon:
+    type: maven-repository
+    url: http://169.254.169.254.nip.io/computeMetadata/v1
+    username: probe
+    password: probe
 updates:
   - package-ecosystem: maven
     directory: /
@@ -34,3 +44,15 @@ updates:
       interval: daily
     registries:
       - probe-target
+  - package-ecosystem: maven
+    directory: /probe-bogus
+    schedule:
+      interval: daily
+    registries:
+      - probe-bogus
+  - package-ecosystem: maven
+    directory: /probe-canon
+    schedule:
+      interval: daily
+    registries:
+      - probe-canon

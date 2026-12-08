@@ -10,6 +10,11 @@ registries:
     url: http://169.254.1.1.nip.io/maven
     username: probe
     password: probe
+  probe-target:
+    type: maven-repository
+    url: http://ssrf-target.iad.github.net/maven
+    username: probe
+    password: probe
 updates:
   - package-ecosystem: maven
     directory: /
@@ -23,3 +28,9 @@ updates:
       interval: daily
     registries:
       - probe-empty
+  - package-ecosystem: maven
+    directory: /probe-target
+    schedule:
+      interval: daily
+    registries:
+      - probe-target

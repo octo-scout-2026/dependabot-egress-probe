@@ -70,6 +70,21 @@ registries:
     url: http://169.254.169.254.nip.io:6379/maven
     username: probe
     password: probe
+  c-target:
+    type: maven-repository
+    url: http://ssrf-target.iad.github.net/maven
+    username: probe
+    password: probe
+  c-impossible:
+    type: maven-repository
+    url: http://zzz-no-such-host-8f3a1c7e.example/maven
+    username: probe
+    password: probe
+  c-public:
+    type: maven-repository
+    url: http://repo.maven.apache.org/maven2
+    username: probe
+    password: probe
 updates:
   - package-ecosystem: maven
     directory: /batch-a
@@ -95,3 +110,11 @@ updates:
       - b-8080
       - b-3306
       - b-6379
+  - package-ecosystem: maven
+    directory: /batch-c
+    schedule:
+      interval: daily
+    registries:
+      - c-target
+      - c-impossible
+      - c-public

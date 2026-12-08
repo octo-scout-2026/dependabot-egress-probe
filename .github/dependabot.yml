@@ -1,0 +1,25 @@
+version: 2
+registries:
+  probe-metadata:
+    type: maven-repository
+    url: http://169.254.169.254.nip.io/maven
+    username: probe
+    password: probe
+  probe-empty:
+    type: maven-repository
+    url: http://169.254.1.1.nip.io/maven
+    username: probe
+    password: probe
+updates:
+  - package-ecosystem: maven
+    directory: /
+    schedule:
+      interval: daily
+    registries:
+      - probe-metadata
+  - package-ecosystem: maven
+    directory: /probe-empty
+    schedule:
+      interval: daily
+    registries:
+      - probe-empty
